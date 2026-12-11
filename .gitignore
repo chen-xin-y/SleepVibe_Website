@@ -6,3 +6,7 @@ __pycache__/
 data/*.mp4
 data/*.csv
 .venv/
+
+# dev-only: screenshots and data scripts stay local
+docs/
+tools/
