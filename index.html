@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRE-LAUNCH: keep out of search engines. Delete this line when going public. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>SleepVibe: Sleep Stage Monitoring Through Active Bed-Frame Vibration</title>
+<meta name="description" content="SleepVibe turns an ordinary bed frame into a sleep tracker. No wearables, no cameras, nothing you can feel. Proc. ACM IMWUT 2026.">
+<meta property="og:title" content="SleepVibe: Sleep Stage Monitoring Through Active Bed-Frame Vibration">
+<meta property="og:description" content="Sleep stage monitoring through active bed-frame vibration. Proc. ACM IMWUT 2026.">
+<meta property="og:type" content="website">
+<!-- TODO(link-check): og-cover.jpg does not exist yet; re-enable when added
+<meta property="og:image" content="assets/img/og-cover.jpg"> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=202612112155">
+</head>
+<body>
+
+<a class="skip" href="#listening">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="SleepVibe, back to top">
+    <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h5l2-5 3 10 3-8 2 3h7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    SLEEPVIBE
+  </a>
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <nav id="nav-links" class="nav-links">
+    <a href="#listening"><span>01</span>Idea</a>
+    <a href="#breathe"><span>02</span>Principle</a>
+    <a href="#inside"><span>03</span>Hardware</a>
+    <a href="#signal"><span>04</span>Signal</a>
+    <a href="#night"><span>05</span>Night</a>
+    <a href="#invisible"><span>06</span>Comfort</a>
+    <a href="#numbers"><span>07</span>Results</a>
+    <a href="#paper"><span>08</span>Paper</a>
+  </nav>
+  <div class="nav-meta">IMWUT&nbsp;'26</div>
+</header>
+
+<main id="top">
+
+<!-- ============ 00 · HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-media" aria-hidden="true">
+    <canvas class="hero-scope" id="hero-scope"></canvas>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg">
+      <source src="assets/video/hero-loop.webm" type="video/webm">
+      <source src="assets/video/hero-loop.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+  </div>
+
+  <div class="hero-frame">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="hero-meta top">
+      <span>GEOPHONE</span>
+      <span><i class="rec"></i>REC <b id="hud-clock">03:12:00</b></span>
+    </div>
+
+    <div class="hero-copy">
+      <div class="label">Proc. ACM IMWUT 2026 &nbsp;/&nbsp; Vol. 10, No. 4</div>
+      <h1><span class="h1-name">SleepVibe</span><span class="h1-sub">Sleep Stage Monitoring Through Active Bed-Frame Vibration</span></h1>
+      <p class="lead">Your bed already knows how you slept. SleepVibe turns an ordinary bed frame into a sleep tracker. No wearables, no cameras, nothing you can feel.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-open-video>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" fill="currentColor"/></svg>
+          Watch the video
+        </button>
+        <!-- TODO(link-check): PDF not in assets/paper/ yet. Restore: <a class="btn" href="assets/paper/SleepVibe_IMWUT2026.pdf">Paper <span aria-hidden="true">↗</span></a> -->
+        <a class="btn" aria-disabled="true">Paper · to appear</a>
+        <!-- TODO(link-check): BibTeX not final yet. Restore: <a class="btn" href="#bibtex">BibTeX</a> -->
+        <a class="btn" aria-disabled="true">BibTeX · to appear</a>
+      </div>
+    </div>
+
+    <dl class="telemetry" aria-label="Illustrative live readout">
+      <div><dt>HEART</dt><dd><b id="hud-hr">58</b><small>bpm</small></dd><canvas class="hud-wave" id="hud-heart" height="28"></canvas></div>
+      <div><dt>BREATH</dt><dd><b id="hud-rr">13</b><small>/min</small></dd><canvas class="hud-wave" id="hud-breath" height="28"></canvas></div>
+      <div><dt>STAGE</dt><dd><b id="hud-stage">DEEP</b></dd></div>
+    </dl>
+
+    <div class="hero-meta bottom">
+      <span class="affil">University of Michigan · University of Washington · Brigham and Women's Hospital / Harvard Medical School</span>
+      <a class="scroll-cue" href="#listening">Scroll <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 · YOUR BED IS LISTENING ============ -->
+<section class="section listening" id="listening">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="idx">01</span><span class="name">The idea</span><span class="rule"></span><span class="meta">Passive channels</span></header>
+    <div class="intro reveal">
+      <h2>Your bed is listening.</h2>
+      <p class="lead">Your bed is the one thing that stays with you all night. It feels every heartbeat, every breath, every restless turn. SleepVibe teaches it to listen, and in the morning, it tells you the story of your night.</p>
+    </div>
+    <div class="channels">
+      <article class="channel reveal">
+        <div class="ch-head"><span>CH.A</span><span>~10 Hz</span></div>
+        <canvas class="mini-wave" data-wave="heart" height="72"></canvas>
+        <h3>Heartbeat</h3>
+        <p>Tiny jolts travel from your chest into the frame.</p>
+      </article>
+      <article class="channel reveal">
+        <div class="ch-head"><span>CH.B</span><span>0.2 Hz</span></div>
+        <canvas class="mini-wave" data-wave="breath" height="72"></canvas>
+        <h3>Breathing</h3>
+        <p>Each breath slowly shifts your weight toward the foot of the bed.</p>
+      </article>
+      <article class="channel reveal">
+        <div class="ch-head"><span>CH.C</span><span>broadband</span></div>
+        <canvas class="mini-wave" data-wave="move" height="72"></canvas>
+        <h3>Movement</h3>
+        <p>Turning over sends big, sudden shakes through the whole bed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · FEEL THE BED BREATHE ============ -->
+<section class="scrolly breathe" id="breathe" data-steps="3">
+  <div class="scrolly-sticky">
+  <div class="wrap breathe-grid">
+    <div class="breathe-steps">
+      <header class="sec-head"><span class="idx">02</span><span class="name">Principle</span><span class="rule"></span><span class="meta">Interactive</span></header>
+      <div class="breathe-intro">
+        <h2>Feel the bed breathe.</h2>
+        <p class="lead">Breathing is too slow for vibration sensors to hear. But every breath in shifts your weight a little toward your feet, and every breath out shifts it back. So we gently hum the bed, and listen to how your shifting weight changes the hum.</p>
+      </div>
+      <button class="bstep" data-step="0">
+        <span class="bstep-n">2.1</span>
+        <span class="bstep-body"><b>Shhh, listen.</b><span>You can see the heartbeat. Where did the breathing go?</span></span>
+      </button>
+      <button class="bstep" data-step="1">
+        <span class="bstep-n">2.2</span>
+        <span class="bstep-body"><b>Hum the bed.</b><span>Too soft to feel, but the bed hears it.</span></span>
+      </button>
+      <button class="bstep" data-step="2">
+        <span class="bstep-n">2.3</span>
+        <span class="bstep-body"><b>Take a deep breath.</b><span>Breathing in moves your weight from chest to hips, and the hum follows.</span></span>
+      </button>
+    </div>
+
+    <div class="breathe-stage-wrap">
+      <div class="panel stage" id="breathe-stage">
+        <div class="panel-bar"><span id="b-steplabel">2.1 · Shhh, listen.</span><span class="bar-tools"><button class="chip" id="b-turn" type="button">Turn over</button><button class="chip on" id="b-speed" type="button" aria-pressed="true" title="Runs 3× faster so you do not wait for each breath. Click for real time.">3× speed</button></span></div>
+        <div class="scene3d" id="b-scene3d" hidden role="img" aria-label="3D view of the slatted pine bed frame with a sleeper on the mattress. Two SleepVibe units hang under two torso slats, each a bracket holding an SM-24 geophone plus a Dayton exciter stuck to the same slat, with a close-up of one unit">
+          <span class="hint3d">DRAG TO ROTATE · DOUBLE-CLICK TO RESET</span>
+        </div>
+        <canvas id="b-scene" aria-label="Line drawing of a sleeper on a bed frame, animated" role="img"></canvas>
+        <div class="scope">
+          <div class="scope-bar"><span>Geophone</span><span id="b-siglabel">heartbeat only</span></div>
+          <canvas id="b-signal" aria-hidden="true"></canvas>
+        </div>
+        <div class="readouts">
+          <div><span>HR</span><b id="b-hr">72 bpm</b></div>
+          <div><span>RR</span><b id="b-rr">—</b></div>
+          <div><span>HUM AMP</span><b id="b-amp">off</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ 03 · INSIDE THE BED ============ -->
+<section class="scrolly inside" id="inside" data-steps="5">
+  <div class="scrolly-sticky">
+    <div class="wrap inside-grid">
+      <div class="inside-copy">
+        <header class="sec-head"><span class="idx">03</span><span class="name">Hardware</span><span class="rule"></span></header>
+        <h2>Inside the bed.</h2>
+        <p class="lead">Just a few parts clipped onto the frame you already own. Scroll to build it.</p>
+        <ol class="steplist" id="inside-steps">
+          <li data-i="0"><span class="n">3.1</span><span><b>Your bed frame</b><span>An ordinary slatted frame. Nothing is replaced.</span></span></li>
+          <li data-i="1"><span class="n">3.2</span><span><b>Amplifier bracket</b><span>Clips onto a slat and makes heartbeat jolts bigger.</span></span></li>
+          <li data-i="2"><span class="n">3.3</span><span><b>Geophone</b><span>An earthquake sensor, sitting on the bracket's shelf.</span></span></li>
+          <li data-i="3"><span class="n">3.4</span><span><b>Sound exciter</b><span>Stuck under the same slat. Hums it too softly to feel.</span></span></li>
+          <li data-i="4"><span class="n">3.5</span><span><b>Add some weight</b><span>Sand pours in and out of the bag. More weight, weaker hum. That is how we feel your breathing.</span></span></li>
+        </ol>
+        <p class="step-caption" id="inside-caption" aria-live="polite"></p>
+      </div>
+      <div class="panel inside-stage">
+        <!-- Mode A (default): line drawing. Mode B: Blender frame sequence, see js/assembly.js -->
+        <svg id="asm-svg" role="img" aria-label="Sensing parts assembling onto a bed-frame beam" viewBox="0 0 860 640" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#151A22" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="860" height="640" fill="url(#bp-grid)"/>
+          <g id="asm-matt" class="part">
+            <path d="M70 230 L790 150 L830 180 L110 260 Z"/>
+            <path d="M110 260 L830 180 L830 230 L110 310 Z"/>
+          </g>
+          <g id="asm-frame" class="part frame">
+            <path d="M80 470 L780 390 L820 420 L120 500 Z"/>
+            <path d="M120 500 L820 420 L820 452 L120 532 Z"/>
+            <path d="M120 532 l0 70 l16 -2 l0 -70z M800 432 l0 70 l16 -2 l0 -70z"/>
+          </g>
+          <g id="asm-bracket" class="part acc">
+            <path d="M320 448 h120 v-16 h-104 v-62 h104 v-16 h-120 z"/>
+            <path d="M560 420 h110 v-16 h-94 v-56 h94 v-16 h-110 z"/>
+          </g>
+          <g id="asm-geo" class="part breath">
+            <rect x="366" y="310" width="38" height="56" rx="3"/>
+            <ellipse cx="385" cy="310" rx="19" ry="6"/>
+            <rect x="598" y="290" width="34" height="50" rx="3"/>
+            <ellipse cx="615" cy="290" rx="17" ry="5"/>
+          </g>
+          <g id="asm-exciter" class="part warn">
+            <path d="M190 468 l64 -8 v-44 l-64 8 z"/>
+            <path d="M190 468 l-14 -6 v-44 l14 6 z"/>
+            <path d="M176 418 l64 -8 l14 6 l-64 8 z"/>
+          </g>
+          <g id="asm-hum">
+            <path d="M150 516 Q 200 504 250 516 T 350 516 T 450 516 T 550 516 T 650 516 T 750 516" fill="none"/>
+          </g>
+          <g class="asm-callout" id="co-bracket"><line x1="380" y1="452" x2="380" y2="580"/><circle cx="380" cy="452" r="3"/><text x="388" y="594">A · AMPLIFIER BRACKET</text></g>
+          <g class="asm-callout" id="co-geo"><line x1="404" y1="330" x2="520" y2="240"/><circle cx="404" cy="330" r="3"/><text x="526" y="236">B · GEOPHONE SM-24</text></g>
+          <g class="asm-callout" id="co-exciter"><line x1="210" y1="420" x2="150" y2="340"/><circle cx="210" cy="420" r="3"/><text x="40" y="330">C · SOUND EXCITER</text></g>
+        </svg>
+        <canvas id="asm-canvas" hidden aria-hidden="true"></canvas>
+        <div class="asm3d" id="asm-3d" hidden role="img" aria-label="One bed slat, close up, as the real SleepVibe parts are added: a claw bracket that grips the slat, an SM-24 geophone on its shelf, a Dayton sound exciter stuck under the slat, then a sandbag on the slat whose sand keeps filling and draining, damping the hum; a small scope shows what the geophone measures"></div>
+        <div class="panel-bar overlay"><span id="asm-frameinfo">LINE DRAWING · render pending</span><b id="asm-stepname">Your bed frame</b></div>
+        <figure class="photo-slot" id="asm-photo">
+          <img src="assets/img/install-photo.jpg" alt="The real SleepVibe hardware installed under a bed" onerror="this.remove()">
+          <figcaption>INSTALL PHOTO</figcaption>
+        </figure>
+        <div class="progress"><span id="asm-progress"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · FROM NOISE TO SLEEP ============ -->
+<section class="scrolly signal" id="signal" data-steps="6">
+  <div class="scrolly-sticky">
+    <div class="wrap signal-grid">
+      <div class="signal-copy">
+        <header class="sec-head"><span class="idx">04</span><span class="name">Signal chain</span><span class="rule"></span></header>
+        <h2>Watch the signal come into focus.</h2>
+        <p class="lead">Data straight from the bed frame. Every step pulls a little more of your night out of the noise.</p>
+        <ol class="steplist" id="signal-steps">
+          <li data-i="0"><span class="n">4.1</span><span><b>Raw vibration</b><span>Heartbeat, breath, hum and room noise, all tangled.</span></span></li>
+          <li data-i="1"><span class="n">4.2</span><span><b>Look at the spectrum</b><span>Each part lives at its own frequency: heartbeat at 1–10 Hz, the hum at 55 Hz.</span></span></li>
+          <li data-i="2"><span class="n">4.3</span><span><b>Split by frequency</b><span>Cut out each band, and two signals come apart.</span></span></li>
+          <li data-i="3"><span class="n">4.4</span><span><b>Clean heartbeat</b><span>Each beat becomes a sharp, countable peak.</span></span></li>
+          <li data-i="4"><span class="n">4.5</span><span><b>Breathing appears</b><span>The rise and fall of the hum traces every breath.</span></span></li>
+          <li data-i="5"><span class="n">4.6</span><span><b>Sleep stage</b><span>Movement is flagged, features go in, a stage comes out.</span></span></li>
+        </ol>
+        <p class="step-caption" id="signal-caption" aria-live="polite"></p>
+      </div>
+      <div class="panel signal-stage">
+        <div class="panel-bar"><span id="sig-source">Geophone · chest · 30 s window</span><span id="sig-flag" class="flag">SAMPLE DATA</span></div>
+        <div class="track">
+          <div class="track-head"><b>RAW</b><span id="sig-rawnote">everything at once</span></div>
+          <canvas id="sig-raw" aria-hidden="true"></canvas>
+        </div>
+        <div class="track" id="sig-t-heart">
+          <div class="track-head"><b class="c-heart">HEART</b><span id="sig-hrnote">1–10 Hz band, still noisy</span></div>
+          <canvas id="sig-heart" aria-hidden="true"></canvas>
+        </div>
+        <div class="track" id="sig-t-breath">
+          <div class="track-head"><b class="c-breath">BREATH</b><span id="sig-rrnote">55 Hz hum, breathing hidden inside</span></div>
+          <canvas id="sig-breath" aria-hidden="true"></canvas>
+        </div>
+        <div class="sig-result" id="sig-result">
+          <span>FEATURES</span>
+          <svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5h36M32 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          <span>STAGE / 30 s</span>
+          <b id="sig-stage">Light sleep</b>
+        </div>
+        <div class="progress"><span id="sig-progress"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · A NIGHT WITH SLEEPVIBE ============ -->
+<section class="section night" id="night">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="idx">05</span><span class="name">Replay</span><span class="rule"></span><span class="meta">SleepVibe vs. EEG</span></header>
+    <div class="night-head reveal">
+      <div>
+        <h2>A night with SleepVibe.</h2>
+        <p class="lead">A full night of sleep, read entirely from the bed frame. Top: SleepVibe. Bottom: an EEG headband. Drag to explore.</p>
+      </div>
+      <ul class="legend" aria-label="Stage colours">
+        <li><i style="background:var(--st-awake)"></i>Awake</li>
+        <li><i style="background:var(--st-rem)"></i>REM</li>
+        <li><i style="background:var(--st-light)"></i>Light</li>
+        <li><i style="background:var(--st-deep)"></i>Deep</li>
+      </ul>
+    </div>
+
+    <div class="panel hypno reveal">
+      <div class="panel-bar"><span>HYPNOGRAM · 30 s epochs</span><span class="flag" id="hyp-flag">SAMPLE NIGHT</span></div>
+      <div class="hypno-rows" id="hypno">
+        <div class="hypno-row"><span class="hypno-label">SLEEPVIBE</span><canvas id="hyp-sv" aria-hidden="true"></canvas></div>
+        <div class="hypno-row"><span class="hypno-label dim">EEG</span><canvas id="hyp-eeg" aria-hidden="true"></canvas></div>
+        <div class="hypno-row axis"><span class="hypno-label"></span><div class="hypno-axis" id="hyp-axis"></div></div>
+        <div class="hypno-cursor" id="hyp-cursor"><span id="hyp-time">3:12 AM</span></div>
+        <input class="hypno-range" id="hyp-range" type="range" min="0" max="1000" value="520" aria-label="Time of night">
+      </div>
+      <div class="hypno-bar">
+        <button class="btn btn-sm" id="hyp-play" aria-pressed="false">
+          <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" fill="currentColor"/></svg>
+          <span>Replay the night</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="night-detail">
+      <div class="cell">
+        <div class="mini-head"><span>HEART @ <i class="t-now">3:12 AM</i></span><b class="c-heart" id="nd-hr">56 bpm</b></div>
+        <canvas id="nd-heart" height="64" aria-hidden="true"></canvas>
+      </div>
+      <div class="cell">
+        <div class="mini-head"><span>BREATH @ <i class="t-now">3:12 AM</i></span><b class="c-breath" id="nd-rr">12 cpm</b></div>
+        <canvas id="nd-breath" height="64" aria-hidden="true"></canvas>
+      </div>
+      <div class="cell nd-stage">
+        <div class="mini-head"><span>STAGE @ <i class="t-now">3:12 AM</i></span></div>
+        <b id="nd-stage">Deep sleep</b>
+        <p id="nd-desc">Slow, steady breathing. Almost no movement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · INVISIBLE BY DESIGN ============ -->
+<section class="section invisible" id="invisible">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="idx">06</span><span class="name">Comfort &amp; privacy</span><span class="rule"></span><span class="meta">Spec</span></header>
+    <div class="split">
+      <div class="reveal">
+        <h2>Invisible by design.</h2>
+        <p class="lead">Nothing to wear, charge, or remember. No camera, no microphone. The vibration sits below what you can feel: none of our overnight sleepers noticed it.</p>
+      </div>
+      <ul class="spec-icons reveal" aria-label="Comfort and privacy">
+        <li title="None. Nothing touches your skin."><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="14" width="16" height="20" rx="4"/><path d="M19 14 l1 -7 h8 l1 7 M19 34 l1 7 h8 l1 -7"/><path d="M24 20 v5 l3 2"/><path class="slash" d="M8 40 L40 8"/></svg><span class="spec-lab">No wearables</span><span class="sr-only">None. Nothing touches your skin.</span></li>
+        <li title="None. It only feels vibration."><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="16" width="26" height="18" rx="2"/><path d="M33 22 l8 -4 v14 l-8 -4"/><circle cx="20" cy="25" r="5"/><path class="slash" d="M8 40 L40 8"/></svg><span class="spec-lab">No camera · mic</span><span class="sr-only">None. It only feels vibration.</span></li>
+        <li title="Below each sleeper's threshold."><svg viewBox="0 0 48 48" aria-hidden="true"><path class="dash" d="M5 18 H43"/><path d="M5 31 q3 -5 6 0 t6 0 t6 0 t6 0 t6 0 t6 0"/><path class="acc" d="M24 10 v4 M21 12 h6"/></svg><span class="spec-lab">Imperceptible</span><span class="sr-only">Below each sleeper's threshold.</span></li>
+        <li title="Covers don't block the signal."><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16 q6 -4 12 0 t12 0 t12 0 M6 22 q6 -4 12 0 t12 0 t12 0"/><path class="acc" d="M24 44 V28 M19 33 l5 -5 5 5"/><path d="M6 16 v6 M42 16 v6"/></svg><span class="spec-lab">Through blankets</span><span class="sr-only">Covers don't block the signal.</span></li>
+        <li title="Back, front, left or right side."><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="4"/><path d="M24 20 v10 M18 24 h12 M24 30 l-4 8 M24 30 l4 8"/><path class="acc" d="M9 30 a16 16 0 0 1 0 -12 M39 18 a16 16 0 0 1 0 12"/><path class="acc" d="M7 22 l2 -4 3 3 M41 26 l-2 4 -3 -3"/></svg><span class="spec-lab">Any posture</span><span class="sr-only">Back, front, left or right side.</span></li>
+        <li title="Tested through up to 14 in."><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="28" height="22" rx="3"/><path d="M6 21 h28 M6 29 h28"/><path class="acc" d="M41 14 v22 M38 17 l3 -3 3 3 M38 33 l3 3 3 -3"/></svg><span class="spec-lab">Thick mattress</span><span class="sr-only">Tested through up to 14 in.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · BY THE NUMBERS ============ -->
+<section class="section numbers" id="numbers">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="idx">07</span><span class="name">Results</span><span class="rule"></span><span class="meta">136 h · 2 studies</span></header>
+    <h2 class="reveal">By the numbers.</h2>
+    <div class="num-grid">
+      <div class="num reveal">
+        <span class="num-k">STAGE ACCURACY</span>
+        <div class="num-big" data-count="78" data-suffix="%">78%</div>
+        <p>Four-stage sleep classification.</p>
+        <small>11 points above mmWave radar, full-night study.</small>
+      </div>
+      <div class="num reveal">
+        <span class="num-k">HEART RATE</span>
+        <div class="num-big" data-count="4" data-suffix="×">4×</div>
+        <p>More accurate than mmWave radar.</p>
+        <small>3.3 bpm error vs. 12.1 bpm.</small>
+      </div>
+      <div class="num reveal">
+        <span class="num-k">OVERNIGHT DATA</span>
+        <div class="num-big" data-count="136" data-suffix="h">136h</div>
+        <p>Of real sleep in a bedroom.</p>
+        <small>19 nights, plus 26 more sleepers in a second study.</small>
+      </div>
+      <div class="num reveal">
+        <span class="num-k">NOTICED IT</span>
+        <div class="num-big" data-count="0">0</div>
+        <p>Overnight sleepers who felt the vibration.</p>
+        <small>Post-study survey, full-night study.</small>
+      </div>
+    </div>
+    <p class="footnote reveal">Balanced accuracy over four stages (Awake, REM, Light, Deep), compared against a consumer EEG headband. Full details in the paper.</p>
+  </div>
+</section>
+
+<!-- ============ 08 · WHAT'S NEXT + PAPER ============ -->
+<section class="section next" id="paper">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="idx">08</span><span class="name">Paper &amp; team</span><span class="rule"></span><span class="meta">DOI 10.1145/3857933</span></header>
+    <div class="next-grid">
+      <div class="next-left">
+        <div class="reveal">
+          <h2 class="h2-sm">From measuring sleep to improving it.</h2>
+          <p class="lead">Next: telling two sleepers apart in one bed, and using the same gentle vibration to help you sleep better, not just measure it.</p>
+        </div>
+        <div class="next-cards">
+          <div class="cell reveal"><span class="num-k">NEXT.01</span><h3>Two sleepers, one bed</h3><p>Sensor arrays and beamforming to tell partners apart.</p></div>
+          <div class="cell reveal"><span class="num-k">NEXT.02</span><h3>Vibration that helps</h3><p>The same actuator could deliver gentle, stage-aware cues.</p></div>
+        </div>
+        <div class="label team-title">TEAM</div>
+        <ul class="team" id="team"><!-- filled by js/main.js from TEAM list --></ul>
+      </div>
+
+      <div class="next-right reveal">
+        <div class="label">Publication</div>
+        <h3 class="paper-title">SleepVibe: Sleep Stage Monitoring Through Active Bed-Frame Vibration</h3>
+        <p class="paper-venue">Proc. ACM IMWUT, Vol. 10, No. 4, Article 276 · December 2026</p>
+        <div class="btn-row">
+          <!-- TODO(link-check): PDF not in assets/paper/ yet. Restore: <a class="btn btn-sm btn-primary" href="assets/paper/SleepVibe_IMWUT2026.pdf">Paper PDF <span aria-hidden="true">↗</span></a> -->
+          <a class="btn btn-sm btn-primary" aria-disabled="true">Paper PDF · to appear</a>
+          <!-- TODO(link-check): DOI not confirmed live yet. Restore: <a class="btn btn-sm" href="https://doi.org/10.1145/3857933">ACM DL <span aria-hidden="true">↗</span></a> -->
+          <a class="btn btn-sm" aria-disabled="true">ACM DL · to appear</a>
+          <button class="btn btn-sm" data-open-video>Video</button>
+        </div>
+        <div class="bibtex" id="bibtex">
+          <div class="panel-bar"><span>BIBTEX</span><span>to appear</span></div>
+        </div>
+        <!-- TODO(link-check): BibTeX not final yet. Restore the block below (and delete the placeholder above).
+        <div class="bibtex" id="bibtex">
+          <div class="panel-bar"><span>BIBTEX</span><button class="copy" id="copy-bib" aria-label="Copy BibTeX">Copy</button></div>
+<pre id="bib-text">@article{zhang2026sleepvibe,
+  author    = {Zhang, Jiale and Yin, Shufeng and
+               Yang, Lingxiao and Yim, Jisu and
+               Guo, Kaiyi and Miao, Yuxuan and
+               Vena, Daniel and Zhang, Pei and
+               Luo, Yiyue and Zhu, Junyi},
+  title     = {SleepVibe: Sleep Stage Monitoring
+               Through Active Bed-Frame Vibration},
+  journal   = {Proc. ACM Interact. Mob. Wearable
+               Ubiquitous Technol.},
+  volume    = {10},
+  number    = {4},
+  articleno = {276},
+  year      = {2026},
+  month     = dec,
+  doi       = {10.1145/3857933}
+}</pre>
+        </div>
+        -->
+        <p class="ack">Supported in part by NSF Awards 2409138 and 2412522, and NIH NHLBI award R01HL180582.</p>
+      </div>
+    </div>
+    <div class="to-top-wrap"><button class="btn to-top" id="to-top" type="button" aria-label="Back to the top of the page"><span aria-hidden="true">↑</span> Back to top</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="logos">
+      <!-- Replace placeholders with <img src="assets/logos/..."> -->
+      <span class="logo-slot">LAB</span>
+      <span class="logo-slot">UMICH</span>
+      <span class="logo-slot">UW</span>
+      <span class="logo-slot">BWH</span>
+    </div>
+    <span>© 2026 the authors · Paper licensed CC BY 4.0</span>
+  </div>
+</footer>
+
+<dialog class="video-modal" id="video-modal">
+  <button class="modal-close" aria-label="Close video">×</button>
+  <div class="video-frame" id="video-frame">
+    <p class="video-soon">VIDEO · coming soon</p>
+  </div>
+</dialog>
+
+<script src="js/util.js?v=202612112155"></script>
+<script src="js/main.js?v=202612112155"></script>
+<script src="js/breathe.js?v=202612112155"></script>
+<script src="js/signal.js?v=202612112155"></script>
+<script src="js/night.js?v=202612112155"></script>
+<script src="js/assembly.js?v=202612112155"></script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.js" } }</script>
+<script type="module" src="js/bed3d.js?v=202612112155"></script>
+<script type="module" src="js/assembly3d.js?v=202612112155"></script>
+</body>
+</html>
