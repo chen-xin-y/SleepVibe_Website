@@ -10,3 +10,4 @@ data/*.csv
 # dev-only: screenshots and data scripts stay local
 docs/
 tools/
+DEV_NOTES.md
