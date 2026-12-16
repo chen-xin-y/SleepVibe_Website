@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612112155">
+<link rel="stylesheet" href="css/style.css?v=202612162045">
 </head>
 <body>
 
@@ -75,10 +75,9 @@
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" fill="currentColor"/></svg>
           Watch the video
         </button>
-        <!-- TODO(link-check): PDF not in assets/paper/ yet. Restore: <a class="btn" href="assets/paper/SleepVibe_IMWUT2026.pdf">Paper <span aria-hidden="true">↗</span></a> -->
-        <a class="btn" aria-disabled="true">Paper · to appear</a>
-        <!-- TODO(link-check): BibTeX not final yet. Restore: <a class="btn" href="#bibtex">BibTeX</a> -->
-        <a class="btn" aria-disabled="true">BibTeX · to appear</a>
+        <!-- Hero Paper points to the ACM DL (DOI). To use a local PDF instead: <a class="btn" href="assets/paper/SleepVibe_IMWUT2026.pdf">Paper <span aria-hidden="true">↗</span></a> -->
+        <a class="btn" href="https://doi.org/10.1145/3857933">Paper <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="#bibtex">BibTeX</a>
       </div>
     </div>
 
@@ -417,35 +416,31 @@
         <div class="btn-row">
           <!-- TODO(link-check): PDF not in assets/paper/ yet. Restore: <a class="btn btn-sm btn-primary" href="assets/paper/SleepVibe_IMWUT2026.pdf">Paper PDF <span aria-hidden="true">↗</span></a> -->
           <a class="btn btn-sm btn-primary" aria-disabled="true">Paper PDF · to appear</a>
-          <!-- TODO(link-check): DOI not confirmed live yet. Restore: <a class="btn btn-sm" href="https://doi.org/10.1145/3857933">ACM DL <span aria-hidden="true">↗</span></a> -->
-          <a class="btn btn-sm" aria-disabled="true">ACM DL · to appear</a>
+          <a class="btn btn-sm" href="https://doi.org/10.1145/3857933">ACM DL <span aria-hidden="true">↗</span></a>
           <button class="btn btn-sm" data-open-video>Video</button>
         </div>
         <div class="bibtex" id="bibtex">
-          <div class="panel-bar"><span>BIBTEX</span><span>to appear</span></div>
-        </div>
-        <!-- TODO(link-check): BibTeX not final yet. Restore the block below (and delete the placeholder above).
-        <div class="bibtex" id="bibtex">
           <div class="panel-bar"><span>BIBTEX</span><button class="copy" id="copy-bib" aria-label="Copy BibTeX">Copy</button></div>
-<pre id="bib-text">@article{zhang2026sleepvibe,
-  author    = {Zhang, Jiale and Yin, Shufeng and
-               Yang, Lingxiao and Yim, Jisu and
-               Guo, Kaiyi and Miao, Yuxuan and
-               Vena, Daniel and Zhang, Pei and
-               Luo, Yiyue and Zhu, Junyi},
-  title     = {SleepVibe: Sleep Stage Monitoring
-               Through Active Bed-Frame Vibration},
-  journal   = {Proc. ACM Interact. Mob. Wearable
-               Ubiquitous Technol.},
-  volume    = {10},
-  number    = {4},
+<pre id="bib-text">@article{10.1145/3857933,
+  author = {Zhang, Jiale and Yin, Shufeng and Yang, Lingxiao and
+            Yim, Jisu and Guo, Kaiyi and Miao, Yuxuan and Vena, Daniel and
+            Zhang, Pei and Luo, Yiyue and Zhu, Junyi},
+  title = {SleepVibe: Sleep Stage Monitoring Through Active
+           Bed-Frame Vibration},
+  year = {2026},
+  issue_date = {December 2026},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {10},
+  number = {4},
+  url = {https://doi.org/10.1145/3857933},
+  doi = {10.1145/3857933},
+  journal = {Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.},
+  month = dec,
   articleno = {276},
-  year      = {2026},
-  month     = dec,
-  doi       = {10.1145/3857933}
+  numpages = {31}
 }</pre>
         </div>
-        -->
         <p class="ack">Supported in part by NSF Awards 2409138 and 2412522, and NIH NHLBI award R01HL180582.</p>
       </div>
     </div>
@@ -475,14 +470,14 @@
   </div>
 </dialog>
 
-<script src="js/util.js?v=202612112155"></script>
-<script src="js/main.js?v=202612112155"></script>
-<script src="js/breathe.js?v=202612112155"></script>
-<script src="js/signal.js?v=202612112155"></script>
-<script src="js/night.js?v=202612112155"></script>
-<script src="js/assembly.js?v=202612112155"></script>
+<script src="js/util.js?v=202612162045"></script>
+<script src="js/main.js?v=202612162045"></script>
+<script src="js/breathe.js?v=202612162045"></script>
+<script src="js/signal.js?v=202612162045"></script>
+<script src="js/night.js?v=202612162045"></script>
+<script src="js/assembly.js?v=202612162045"></script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three/three.module.js" } }</script>
-<script type="module" src="js/bed3d.js?v=202612112155"></script>
-<script type="module" src="js/assembly3d.js?v=202612112155"></script>
+<script type="module" src="js/bed3d.js?v=202612162045"></script>
+<script type="module" src="js/assembly3d.js?v=202612162045"></script>
 </body>
 </html>
